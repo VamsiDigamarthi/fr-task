@@ -1,103 +1,85 @@
+"use client";
+import Email from "@/components/Email";
+import Timer from "@/components/Timer";
+import { Facebook, Twitter } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import logo from "../public/logo.png";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const images = ["/flower.jpg", "/coconut.jpg"];
+  const [index, setIndex] = useState(0);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % images.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <main className="relative min-h-screen overflow-hidden text-white px-[clamp(1rem,5vw,3rem)] py-[clamp(1rem,4vw,2rem)]">
+      {images.map((src, i) => (
+        <div
+          key={i}
+          className="absolute inset-0 w-full h-full bg-center bg-cover transition-opacity duration-1000 ease-in-out"
+          style={{
+            backgroundImage: `url(${src})`,
+            opacity: i === index ? 1 : 0,
+          }}
+        ></div>
+      ))}
+
+      <div className="absolute inset-0 bg-black/40"></div>
+
+      <section className="relative z-10">
+        <div className="w-full flex justify-between items-center">
+          <Image src={logo} alt="Logo" width={50} height={50} />
+          <button
+            style={{ fontFamily: "var(--font-playfair-display)" }}
+            className="bg-white hover:bg-white/20 w-[130px] h-[50px] rounded-full text-black font-semibold transition-colors duration-300 cursor-pointer"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            Sign In
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <div className="w-full flex flex-col md:flex-row justify-between items-start pt-[200px] md:pt-[210px]">
+          <div className="w-full md:w-[80%] h-fit md:h-[550px] flex flex-col justify-between items-start gap-5 md:gap-0 p-1">
+            <div className="w-full flex justify-start md:justify-center items-center">
+              <div className="flex flex-col gap-4">
+                <h1
+                  className="text-white p-0 m-0 font-playfair-display"
+                  style={{
+                    fontFamily: "var(--font-playfair-display)",
+                    fontSize: "clamp(3rem, 8vw, 7.5rem)",
+                    lineHeight: "1.1",
+                    fontWeight: 700,
+                  }}
+                >
+                  Coming Soon
+                </h1>
+
+                <p className="text-2xl font-semibold text-gray-300">
+                  Follow us for updates now!
+                </p>
+
+                <Email />
+              </div>
+            </div>
+
+            <div className="flex flex-row md:flex-col gap-3 mt-4">
+              <span className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-sm flex justify-center items-center text-black">
+                <Facebook />
+              </span>
+              <span className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-sm flex justify-center items-center text-black">
+                <Twitter />
+              </span>
+            </div>
+          </div>
+
+          <Timer />
+        </div>
+      </section>
+    </main>
   );
 }
